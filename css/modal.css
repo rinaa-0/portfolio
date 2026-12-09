@@ -1,0 +1,476 @@
+/* ---------- カード全体をクリック対象にする ---------- */
+.work-card {
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+}
+
+.work-card__open {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.work-card__open::after {
+  /* ボタンをカード全面に広げる */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.work-card__open:focus-visible {
+  outline: none;
+}
+
+.work-card:has(.work-card__open:focus-visible) {
+  outline: 3px solid var(--main, #433266);
+  outline-offset: 3px;
+}
+
+
+/* ---------- モーダル本体 ---------- */
+.modal {
+  --navy: var(--main, #433266);
+  --accent: var(--accent, #EAB338);
+  --paper: var(--base, #FDFBF5);
+  --slate: var(--sub-purple, #F3EFFA);
+  --ink: var(--text, #383242);
+
+  width: min(960px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--navy);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.modal::backdrop {
+  background: rgba(67, 50, 102, 0.65);
+  /* 紫ベースの半透明背景 */
+}
+
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] {
+    animation: modal-in 0.25s ease;
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+.modal__scroll {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 3px 3px 0 var(--accent);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.modal__close:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+
+/* ---------- 上部: タイトルと大きい画像 ---------- */
+.modal__header {
+  padding: 3rem clamp(1.25rem, 5vw, 3.5rem) 3.5rem;
+  text-align: center;
+}
+
+.modal__category {
+  display: block;
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: 0.45rem 1.5rem;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--navy);
+  font-size: var(--fs-small);
+  font-weight: 700;
+}
+
+.modal__label {
+  margin: 0 0 0.5rem;
+  text-align: left;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.modal__titlebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.modal__title {
+  margin: 0;
+  font-family: "Jost", "Zen Kaku Gothic New", sans-serif;
+  font-size: 2rem;
+  color: var(--navy);
+}
+
+.modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--navy);
+}
+
+.modal__image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin-inline: auto;
+  border: 2px solid var(--navy);
+  border-radius: 0.75rem;
+}
+
+.modal__link {
+  position: relative;
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.75rem 2.5rem;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 4px 4px 0 var(--accent);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  text-decoration: none;
+  overflow: hidden;
+  /* はみ出た文字を隠す */
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* 通常時の文字（作品はこちら →） */
+.modal__link span {
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ホバー時に下から出てくる英語（View Site →） */
+.modal__link::after {
+  content: attr(data-hover);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .modal__link:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+
+  /* 日本語が上に抜けて、英語が下から中央へスライド */
+  .modal__link:hover span {
+    transform: translateY(-160%);
+  }
+
+  .modal__link:hover::after {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 中部: 詳細情報エリア ---------- */
+.modal__info {
+  display: grid;
+  gap: 1.75rem;
+  padding: 3rem clamp(1.25rem, 5vw, 3.5rem);
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  background: var(--slate);
+}
+
+.info-card {
+  padding: 1.75rem 2rem;
+  border: 2px solid var(--navy);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+.info-card__title {
+  margin: 1.25rem 0 0.75rem;
+  font-family: "Jost", "Zen Kaku Gothic New", sans-serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.info-card__title:first-child {
+  margin-top: 0;
+}
+
+.info-card__value {
+  margin-left: 1rem;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.info-card__text {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-base);
+  line-height: 2;
+}
+
+.info-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-card__chip {
+  padding: 0.2rem 1rem;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.info-card--features .info-card__title {
+  margin-bottom: 1.75rem;
+}
+
+.info-card__features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  padding: 1.5rem 0;
+  border-bottom: 1.5px dashed rgba(67, 50, 102, 0.25);
+  /* 少し遊び心のある紫の破線 */
+}
+
+.feature:first-child {
+  padding-top: 0;
+}
+
+.feature:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.feature__title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.feature__title::before {
+  /* 左横のアクセントドット（紫枠つきの黄色丸） */
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.feature__text {
+  margin: 0;
+  padding-left: calc(10px + 0.625rem);
+  font-size: var(--fs-base);
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+
+/* ---------- 下部: ワイヤーフレーム(横にスクロール) ---------- */
+.modal__gallery {
+  padding: 4rem clamp(1.25rem, 5vw, 3.5rem);
+  background: var(--paper);
+}
+
+.modal__gallery-title {
+  margin: 0 0 2rem;
+  text-align: center;
+  font-family: "Jost", "Zen Kaku Gothic New", sans-serif;
+  font-size: 1.5rem;
+  color: var(--navy);
+}
+
+.modal__gallery-list {
+  display: flex;
+  flex-wrap: wrap;
+  /* 枚数が多いときは自然に次の行へ折り返す */
+  justify-content: center;
+  /* 1枚でも2枚でも中央に揃う */
+  align-items: flex-start;
+  /* 高さが違う画像が並んでも引き伸ばされない */
+  gap: 2rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.modal__gallery-list li {
+  flex: 1 1 280px;
+  /* 1枚あたり最低280pxの幅を確保 */
+  max-width: 380px;
+  /* 1〜2枚のときに広がりすぎない上限（お好みで420px等に変更可） */
+}
+
+.modal__gallery-list img {
+  display: block;
+  width: 100%;
+  /* li の横幅いっぱいに大きく表示 */
+  height: auto;
+  /* 縦横比を保ったまま自然な高さにする */
+  border: 2px solid var(--navy);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+/* スマホ表示時は1列で横幅いっぱいに見やすく */
+@media (max-width: 640px) {
+  .modal__gallery-list li {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+/* ---------- スマホ: 画面いっぱいに ---------- */
+@media (max-width: 768px) {
+  .modal {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+
+  .modal__scroll {
+    max-height: 100dvh;
+  }
+
+  .modal__title {
+    font-size: 1.5rem;
+  }
+
+  .info-card {
+    padding: 1.25rem;
+  }
+}
+
+
+/* ---------- 画像クリックで拡大(ライトボックス) ---------- */
+.zoom {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.lightbox::backdrop {
+  background: rgba(34, 24, 54, 0.9);
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox__image {
+  max-width: 95vw;
+  max-height: 92vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}

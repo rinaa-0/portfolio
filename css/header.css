@@ -1,0 +1,159 @@
+/* ---------- Header ---------- */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem 5%;
+    background: rgba(253, 251, 245, 0.92);
+    /* アイボリー背景をほんのり透過 */
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--main);
+}
+
+.header__logo {
+    display: inline-block;
+    padding: 0.5rem 2rem;
+    border: 2px solid var(--main);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--main);
+    font-family: "Jost", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 var(--main);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header__logo:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--main);
+}
+
+.header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.header__nav a {
+    position: relative;
+    color: var(--main);
+    font-family: "Jost", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+}
+
+/* ホバー時に下から黄色のマーカー線がスッと伸びる */
+.header__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.header__nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ハンバーガーボタン（PCでは隠す） */
+.header__toggle {
+    display: none;
+}
+
+/* メニュー開いているときの背面スクロール固定 */
+body.is-menu-open {
+    overflow: hidden;
+}
+
+/* スマホ幅（640px以下）でハンバーガーメニューに切り替え */
+@media (max-width: 640px) {
+    .header {
+        flex-direction: row;
+        /* ロゴとボタンを左右横並びに戻す */
+        justify-content: space-between;
+        padding: 0.85rem 5%;
+    }
+
+    /* ハンバーガーボタンを表示 */
+    .header__toggle {
+        position: relative;
+        z-index: 110;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 2px solid var(--main);
+        border-radius: 0.6rem;
+        background: var(--accent);
+        box-shadow: 2px 2px 0 var(--main);
+        cursor: pointer;
+    }
+
+    .header__toggle span {
+        display: block;
+        width: 1.25rem;
+        height: 2px;
+        background: var(--main);
+        border-radius: 2px;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* 開いたときに三本線を「×」に変形 */
+    .header.is-open .header__toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .header.is-open .header__toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .header.is-open .header__toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* スマホ時のナビゲーション（閉じているときは非表示） */
+    .header__nav {
+        position: fixed;
+        inset: 0;
+        z-index: 105;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        background: rgba(253, 251, 245, 0.98);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    /* is-open が付いたらフワッと全画面表示 */
+    .header.is-open .header__nav {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .header__nav a {
+        font-size: 1.4rem;
+    }
+}

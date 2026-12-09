@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="制作実績をまとめたポートフォリオサイトです。">
+  <title>RINA PORTFOLIO</title>
+
+  <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/work-card.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/motion.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__blobs" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+        <span class="blob blob--4"></span>
+        <span class="blob blob--5"></span>
+        <span class="blob blob--6"></span>
+        <span class="blob blob--7"></span>
+      </div>
+      <h1 class="site_name section-header__en">RINA PORTFOLIO</h1>
+      <div class="hero__scroll" aria-hidden="true"></div>
+      <p class="hero__catch">ひとつひとつ丁寧に。デザインもコードも、つくると調べるを楽しむ。</p>
+    </section>
+
+    <section class="works" id="works">
+      <span class="works__bg-text" aria-hidden="true">Works</span>
+      <div class="inner">
+        <div class="works__header">
+          <div class="section-header">
+            <h2 class="section-header__en">Works</h2>
+            <span class="section-header__ja">制作実績</span>
+          </div>
+          <div class="works__nav">
+            <button type="button" class="works__prev" aria-label="前の作品へ">‹</button>
+            <button type="button" class="works__next" aria-label="次の作品へ">›</button>
+          </div>
+        </div>
+
+        <ul class="works__list"></ul>
+
+        <a class="works__more" href="works.html">
+          <span class="works__more-text">
+            <span>一覧を見る</span>
+            <span>View All</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <span class="about__bg-text" aria-hidden="true">About</span>
+      <div class="inner">
+        <div class="section-header">
+          <h2 class="section-header__en">About</h2>
+          <span class="section-header__ja">私について</span>
+        </div>
+        <div class="about_left">
+          <h3 class="about__name">Rina</h3>
+          <p class="about__org">北海道情報大学 情報メディア学部 情報メディア学科 2年　多分デザイン専攻</p>
+          <p class="about__text">
+            デザイン領域（グラフィック・Web）とテクノロジー領域（HTML/CSS、JavaScript、PHPなど）の両方を学んでいます。<br>
+            最初はコードで仕組みをつくる面白さに惹かれましたが、実践の場数を踏むうちにデザインの奥深さにも気づき、今では両方の視点を活かしたWeb制作を目標にしています。<br>
+            UI/UX設計やWebアプリの制作、チームでのプロジェクトなどに挑戦したいです。
+          </p>
+        </div>
+        <img class="about_right" src="image/nekomodoki.png" alt="猫のイラスト">
+      </div>
+    </section>
+
+    <section class="strengths" aria-label="私の特徴">
+      <ul class="strengths__list inner">
+        <li class="strengths__item">
+          <img class="strengths__icon" src="image/award.svg" alt="">
+          <h3 class="strengths__title">最後までやり切る丁寧さ</h3>
+          <p class="strengths__text">
+            妥協せず細部までこだわり抜き、<br>
+            どんな課題も最後まで<br>
+            責任を持って仕上げます。</p>
+        </li>
+        <li class="strengths__item">
+          <img class="strengths__icon" src="image/player-track-next.svg" alt="">
+          <h3 class="strengths__title">スピード感のある形作り</h3>
+          <p class="strengths__text">
+            Illustrator等の操作が得意で、<br>
+            イメージを素早く目に見える形に<br>
+            するスピードが強みです。
+          </p>
+        </li>
+        <li class="strengths__item">
+          <img class="strengths__icon" src="image/stack-2.svg" alt="">
+          <h3 class="strengths__title">デザインとコードの視点</h3>
+          <p class="strengths__text">
+            デザイン（Figma/Adobe）だけでなく、<br>
+            開発（HTML/CSS/JS）まで幅広く<br>
+            触れています。
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="skill" id="skill">
+      <span class="skill__bg-text" aria-hidden="true">Skill</span>
+      <div class="inner">
+        <div class="section-header">
+          <h2 class="section-header__en">Skill</h2>
+          <span class="section-header__ja">私ができること</span>
+        </div>
+        <p class="skill__lead">現在扱うことのできるスキルとツールです。</p>
+
+        <div class="design">
+          <h3 class="design_header">Design</h3>
+          <div class="skill_grid">
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/brand-figma.svg" alt=""></span>
+                <p>Figma</p>
+              </div>
+              <p class="skill_desc">ワイヤーフレームやUI/UXを意識したWeb・アプリデザイン、プロトタイプ作成まで可能。</p>
+            </div>
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/brand-adobe-illustrator.svg" alt=""></span>
+                <p>Illustrator</p>
+              </div>
+              <p class="skill_desc">ロゴ制作やポスターなどのグラフィックデザイン全般の制作が可能。</p>
+            </div>
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/brand-adobe-photoshop.svg" alt=""></span>
+                <p>Photoshop</p>
+              </div>
+              <p class="skill_desc">写真の色調補正、トリミング、解像度の変更など基本的な画像加工・レタッチ処理が可能。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="development">
+          <h3 class="development_header">Development</h3>
+          <div class="skill_grid">
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/file-type-html.svg" alt=""></span>
+                <p>HTML</p>
+              </div>
+              <p class="skill_desc">基礎的な文法やタグ構造を理解し、Webサイトの基本構造をマークアップ可能。</p>
+            </div>
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/file-type-css.svg" alt=""></span>
+                <p>CSS</p>
+              </div>
+              <p class="skill_desc">FlexboxやGridを用いたレイアウト構築、レスポンシブWebデザインの実装が可能。</p>
+            </div>
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/brand-python.svg" alt=""></span>
+                <p>Python</p>
+              </div>
+              <p class="skill_desc">基本的な画像処理のアルゴリズムやデータの取り扱いを学習。</p>
+            </div>
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/brand-cpp.svg" alt=""></span>
+                <p>C++</p>
+              </div>
+              <p class="skill_desc">基礎的な文法を用いたプログラム記述が可能。</p>
+            </div>
+
+            <div class="skill_card">
+              <div class="skill_name">
+                <span class="skill_icon"><img src="image/file-type-js.svg" alt=""></span>
+                <p>JavaScript</p>
+              </div>
+              <p class="skill_desc">DOM操作など基礎的な構文を理解し、動きのあるWebコンテンツを勉強中。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <span class="contact__bg-text" aria-hidden="true">Contact</span>
+      <div class="inner">
+        <div class="section-header">
+          <h2 class="section-header__en">Contact</h2>
+          <span class="section-header__ja">お問い合わせ</span>
+        </div>
+        <p class="contact_p">ご覧いただきありがとうございます。ご連絡は下記メールアドレスよりお願いいたします。</p>
+        <div class="contact__mail">
+          <a class="contact__address" href="mailto:s2521169@s.do-johodai.ac.jp">s2521169@s.do-johodai.ac.jp</a>
+          <button class="contact__copy" type="button">アドレスをコピー</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <dialog class="modal" id="work-modal" aria-labelledby="modal-title">
+    <button class="modal__close" type="button" aria-label="閉じる">×</button>
+    <div class="modal__scroll" id="modal-content"></div>
+  </dialog>
+
+  <script src="js/copy_mail.js"></script>
+  <script src="js/include.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/works-data.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/bg-parallax.js"></script>
+</body>
+
+</html>

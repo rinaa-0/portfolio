@@ -1,0 +1,155 @@
+/* =====================================================
+   動き(アニメーション)まとめ
+   ・動くのは transform と opacity だけ(軽い)
+   ・「動きを減らす」設定の人には、動かさない
+   ===================================================== */
+
+/* ---------- Hero: ぼかし丸がゆっくり漂う ---------- */
+.hero::before {
+    content: none;
+}
+
+/* 以前の静止版の背景は使わない */
+
+.hero__blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    translate: -50% -50%;
+    background: var(--color);
+    /* ぼかしをやめてくっきりベタ塗りに */
+    border: 2px solid var(--main);
+    /* 下層カードと揃えた紫の実線 */
+    box-shadow: var(--shadow, none);
+    /* ずらし影をつけられるようにする */
+}
+
+/* 1：右上の主役になるマスタードイエローの円（ずらし影つき） */
+.blob--1 {
+    left: 78%;
+    top: 26%;
+    --size: min(22vw, 21rem);
+    --color: var(--accent);
+    --shadow: 8px 8px 0 var(--main);
+    --dx: -4vw;
+    --dy: 4vw;
+    --t: 9s;
+}
+
+/* 2：それに重なる淡いラベンダーの円 */
+.blob--2 {
+    left: 65%;
+    top: 44%;
+    --size: min(16vw, 15rem);
+    --color: var(--sub-purple);
+    --dx: 5vw;
+    --dy: -3vw;
+    --t: 11s;
+}
+
+/* 3：左上の小さなアクセント（クリームイエロー） */
+.blob--3 {
+    left: 14%;
+    top: 16%;
+    --size: min(9vw, 8.5rem);
+    --color: #FDF0C8;
+    --dx: 4vw;
+    --dy: 3vw;
+    --t: 8s;
+}
+
+/* 4：左下の紫ベタ塗りの小さな円（引き締め役） */
+.blob--4 {
+    left: 22%;
+    top: 76%;
+    --size: min(11vw, 10rem);
+    --color: var(--main);
+    --shadow: 5px 5px 0 var(--accent);
+    --dx: -3vw;
+    --dy: -4vw;
+    --t: 10s;
+}
+
+/* 5〜7は非表示にしてスッキリさせる（HTMLはそのままでOK） */
+.blob--5,
+.blob--6,
+.blob--7 {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .blob {
+        animation: blob-float var(--t) ease-in-out infinite;
+        will-change: transform;
+    }
+
+    /* 行って戻るだけでなく、途中で別の方向へ回り込み、縦横に伸び縮みする */
+    @keyframes blob-float {
+        0% {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        33% {
+            transform: translate3d(var(--dx), calc(var(--dy) * -0.4), 0) scale(1.15, 0.9);
+        }
+
+        66% {
+            transform: translate3d(calc(var(--dx) * 0.3), var(--dy), 0) scale(0.9, 1.15);
+        }
+
+        100% {
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+
+    /* ---------- Hero: 読み込み時にふわっと出る ---------- */
+    .site_name {
+        animation: rise 1s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .hero__catch {
+        animation: rise 1s 0.4s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(1.5rem);
+        }
+    }
+
+    /* 下向き矢印が、ゆっくり上下する */
+    .hero__scroll {
+        animation: bob 2s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+        50% {
+            transform: translateY(0.75rem);
+        }
+    }
+
+    /* ---------- スクロールで、ふわっと出る(.reveal は motion.js が付ける) ---------- */
+    .reveal {
+        opacity: 0;
+        transform: translateY(1.5rem);
+        transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2, .7, .2, 1);
+        transition-delay: var(--delay, 0s);
+        /* 並んだ要素を、少しずつずらす */
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}

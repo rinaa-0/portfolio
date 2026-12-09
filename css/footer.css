@@ -1,0 +1,96 @@
+/* ---------- Footer ---------- */
+.footer {
+    border-top: 2px solid var(--main);
+    background: var(--main);
+    color: #fff;
+    padding: 3.5rem 5% 2rem;
+}
+
+.footer__inner {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* 高さを中央で揃える */
+    justify-content: space-between;
+    /* 左にロゴ、右にメニューを配置 */
+    gap: 1.5rem 2rem;
+}
+
+.footer__logo {
+    display: inline-block;
+    color: var(--accent);
+    font-family: "Jost", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+}
+
+.footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 1.75rem;
+}
+
+.footer__nav a {
+    color: #fff;
+    font-family: "Jost", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer__nav a:hover {
+    color: var(--accent);
+}
+
+.footer__copy {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    font-family: "Jost", sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+}
+
+/* ---------- 画面右下固定の Page Top ボタン ---------- */
+.page-top {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 90;
+    /* モーダルよりは下、通常コンテンツよりは上 */
+    display: inline-block;
+    padding:1.25rem 1.25rem;
+    border: 2px solid var(--main);
+    border-radius: 999px;
+    background: var(--sub-purple);
+    color: var(--main);
+    font-family: "Jost", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--main);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-top:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--main);
+}
+
+@media (max-width: 640px) {
+    .page-top {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}
