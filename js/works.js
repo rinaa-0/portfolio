@@ -83,8 +83,11 @@
 
     const w = works.find(x => x.id === btn.dataset.workId);    // idで作品を探す
     content.innerHTML = buildModal(w);
-    content.scrollTop = 0;                                     // 毎回いちばん上から
-    modal.showModal();                                         // これで表示(Escでも閉じる)
+    modal.showModal();                                         // 先にモーダルを表示する
+
+    // 表示した直後に、modal本体とcontentの両方をいちばん上に戻す
+    modal.scrollTop = 0;
+    content.scrollTop = 0;
   });
 
   modal.querySelector('.modal__close').addEventListener('click', () => modal.close());
