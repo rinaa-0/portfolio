@@ -1,6 +1,3 @@
-/* Worksのカード表示 + 作品モーダル + 横スライド
-   データは js/works-data.js(先に読み込むこと) */
-
 (() => {
 
   const list = document.querySelector('.works__list');

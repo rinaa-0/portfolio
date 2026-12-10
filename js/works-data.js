@@ -1,5 +1,5 @@
 const works = [
-  // メデ展
+  // mde2027
   {
     id: 'mde2027',
     category: 'Web',
@@ -8,6 +8,7 @@ const works = [
     tags: ['#Figma', '#HTML / CSS', '#JavaScript', '#生成AI'],
     thumb: 'image/mde2027-thumb.webp',
     thumbAlt: 'メディアデザイン展2027予告サイトFV',
+    link: 'https://rinaa-0.github.io/mde2027/',
     image: 'image/mde2027-thumb.webp',
     imageAlt: 'メディアデザイン展2027予告サイトのデザイン全体',
     timeline: '2026年11月末 〜 制作中',
@@ -38,7 +39,7 @@ const works = [
     ]
   },
 
-  // 国際コラボポスター
+  // 2026国際コラボポスター
   {
     id: 'ict-workshop-poster',
     category: 'Graphic',
@@ -73,7 +74,7 @@ const works = [
     ]
   },
 
-  // 弘前さくらまつりポスター
+  // 2027弘前さくらまつりポスター
   {
     id: 'hirosaki-sakura2027',
     category: 'Graphic',
@@ -105,15 +106,7 @@ const works = [
         text: '左上の暗い夜空のスペースを余白として活かし、会期や会場名、英語表記をすっきりと配置することで、ポスター全体の美しさと読みやすさを両立。'
       }
     ],
-    galleries: [
-      // {
-      //   title: 'Wireframe & Design',
-      //   images: [
-      //     { src: 'image/portfolio-wf.jpg', alt: 'ポートフォリオサイトのワイヤーフレーム' },
-      //     { src: 'image/portfolio-design.jpg', alt: 'ポートフォリオサイトのデザイン' }
-      //   ]
-      // }
-    ]
+    galleries: []
   },
 
   // 色彩・デザイン演習課題
@@ -152,7 +145,7 @@ const works = [
       {
         title: 'Proposal',
         images: [
-          { src: 'image/proposal_mega-cool-bargain.jpg', alt: '企画書' }
+          { src: 'image/proposal_mega-cool-bargain.jpg', alt: 'megacool bargainの企画書' }
         ]
       }
     ]
@@ -196,7 +189,7 @@ const works = [
     ]
   },
 
-  // ポートフォリオ
+  // ポートフォリオサイト
   {
     id: 'rina-portfolio',
     category: 'Web',
@@ -205,6 +198,7 @@ const works = [
     tags: ['#Figma', '#HTML / CSS', '#JavaScript', '#生成AI'],
     thumb: 'image/portfolio-thumb.webp',
     thumbAlt: 'ポートフォリオサイト RINA PORTFOLIO の画面',
+    link: 'https://rinaa-0.github.io/portfolio/',
     image: 'image/portfolio-thumb.webp',
     imageAlt: 'ポートフォリオサイト RINA PORTFOLIO のデザイン全体',
     timeline: '2026年11月 〜 制作中',
@@ -236,7 +230,7 @@ const works = [
     ]
   },
 
-  // Webコン
+  // WDC2026
   {
     id: 'wdc2026',
     category: 'Web',
@@ -262,6 +256,64 @@ const works = [
       { title: '生成AIで写真素材を制作', text: 'AI画像生成を活用し、理想のおひとり様空間と独自の和菓子を再現。' }
     ],
     galleries: []
+  },
+
+  // Webデザイン基礎演習
+  {
+    id: 'web-design-class',
+    category: 'Web',
+    label: 'Webデザイン基礎演習（1年前期）課題',
+    title: '企業・ポートフォリオ・店舗サイト Webデザイン制作（3作品）',
+    tags: ['#Figma'],
+    thumb: 'image/11-TOP-PC-s2521169-thumb.webp',
+    thumbAlt: '授業課題で制作した3種類の架空Webサイトデザイン',
+    image: 'image/11-TOP-PC-s2521169-thumb.webp',
+    imageAlt: '架空Webサイト3作品のメインビジュアル一覧',
+    timeline: '2025年6~8月（それぞれ一週間）',
+    tools: ['Figma'],
+    target: '和菓子企業の顧客・取引先 / 制作依頼を検討するクライアント / カフェの来店客',
+    concept: [
+      '「コーポレート（企業）・ポートフォリオ・店舗（カフェ）という異なる3業種に合わせ、目的とターゲットに最適なトーン＆マナーと導線を設計する」ことをテーマに制作したWebデザイン3作品。',
+      '情報設計（ワイヤーフレーム）からPC・スマートフォン双方のレスポンシブ設計まで一貫して取り組んだ。'
+    ],
+    features: [
+      {
+        title: '01. 和菓子会社「季彩庵」｜企業ブランディングとEC導線を両立した和モダン設計',
+        text: '老舗和菓子メーカーのコーポレートサイトを想定し、PC・SP双方のワイヤーフレームから構築。縦書きのキャッチコピーや曲線の区切り、落ち着いた臙脂（えんじ）色と和柄で企業の品格を伝えつつ、商品紹介からオンラインストアへ自然につながる導線を設計した。'
+      },
+      {
+        title: '02. 「Visual Story Lab」｜作品を主役にするミニマルなポートフォリオサイト',
+        text: 'デザインや写真を手掛けるクリエイターのポートフォリオを想定。無彩色をベースにアーチ型の画像フレームと細身のタイポグラフィを組み合わせ、掲載する作品や写真が最も引き立つよう余白を広く確保し、PC・SPそれぞれの画面幅で洗練された空気感を保てるレイアウトにした。'
+      },
+      {
+        title: '03. 「cafe DAIFUKU」｜来店前の情報探索をスムーズにするカフェサイト',
+        text: 'くつろぎの空間を伝えるため、柔らかなグラデーションとベージュ基調の温かみある配色を採用。カテゴリ別のメニュー表や営業日カレンダー、アクセス情報など、来店を検討するユーザーが知りたい情報を迷わず探せる構成にまとめた。'
+      }
+    ],
+    galleries: [
+      {
+        title: '01. 季彩庵（和菓子会社｜Wireframe & Design / PC・SP）',
+        images: [
+          { src: 'image/10-TOP-PC-s2521169.jpg', alt: '季彩庵 PC版ワイヤーフレーム' },
+          { src: 'image/10-TOP-SP-s2521169.jpg', alt: '季彩庵 SP版ワイヤーフレーム' },
+          { src: 'image/11-TOP-PC-s2521169.jpg', alt: '季彩庵 PC版デザイン' },
+          { src: 'image/11-TOP-SP-s2521169.jpg', alt: '季彩庵 SP版デザイン' }
+        ]
+      },
+      {
+        title: '02. Visual Story Lab（ポートフォリオサイト｜Design / PC・SP）',
+        images: [
+          { src: 'image/12-s2521169_pc.jpg', alt: 'Visual Story Lab PC版デザイン' },
+          { src: 'image/12-s2521169_sp.jpg', alt: 'Visual Story Lab SP版デザイン' }
+        ]
+      },
+      {
+        title: '03. cafe DAIFUKU（カフェサイト｜Design / PC）',
+        images: [
+          { src: 'image/06-s2521169.jpg', alt: 'cafe DAIFUKU PC版デザイン' }
+        ]
+      }
+    ]
   },
 
 ];

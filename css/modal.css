@@ -188,13 +188,13 @@ body:has(.modal[open]) {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* 通常時の文字（作品はこちら →） */
+/* 通常時の文字 */
 .modal__link span {
   display: block;
   transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* ホバー時に下から出てくる英語（View Site →） */
+/* ホバー時に下から出てくる英語 */
 .modal__link::after {
   content: attr(data-hover);
   position: absolute;
@@ -212,7 +212,7 @@ body:has(.modal[open]) {
     box-shadow: 6px 6px 0 var(--accent);
   }
 
-  /* 日本語が上に抜けて、英語が下から中央へスライド */
+  /* 英語が下から中央へスライド */
   .modal__link:hover span {
     transform: translateY(-160%);
   }
