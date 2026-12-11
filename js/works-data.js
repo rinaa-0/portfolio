@@ -289,10 +289,10 @@ const works = [
     label: 'Webデザイン基礎演習（1年前期）課題',
     title: '企業・ポートフォリオ・店舗サイト Webデザイン制作（3作品）',
     tags: ['#Figma'],
-    thumb: 'image/11-TOP-PC-s2521169-thumb.webp',
-    thumbAlt: '授業課題で制作した3種類の架空Webサイトデザイン',
-    image: 'image/11-TOP-PC-s2521169-thumb.webp',
-    imageAlt: '架空Webサイト3作品のメインビジュアル一覧',
+    thumb: 'image/kisaian_thumb.webp',
+    thumbAlt: '季彩庵のデザイン',
+    image: 'image/kisaian_thumb.webp',
+    imageAlt: '季彩庵のデザイン',
     timeline: '2025年6月〜8月（各作品 約1週間）',
     tools: ['Figma'],
     target: '和菓子企業の顧客・取引先 / 制作依頼を検討するクライアント / カフェの来店客',
@@ -318,23 +318,23 @@ const works = [
       {
         title: '01. 季彩庵（和菓子会社｜Wireframe & Design / PC・SP）',
         images: [
-          { src: 'image/10-TOP-PC-s2521169.jpg', alt: '季彩庵 PC版ワイヤーフレーム' },
-          { src: 'image/10-TOP-SP-s2521169.jpg', alt: '季彩庵 SP版ワイヤーフレーム' },
-          { src: 'image/11-TOP-PC-s2521169.jpg', alt: '季彩庵 PC版デザイン' },
-          { src: 'image/11-TOP-SP-s2521169.jpg', alt: '季彩庵 SP版デザイン' }
+          { src: 'image/kisaian_wf_pc.jpg', alt: '季彩庵 PC版ワイヤーフレーム' },
+          { src: 'image/kisaian_wf_sp.jpg', alt: '季彩庵 SP版ワイヤーフレーム' },
+          { src: 'image/kisaian_design_pc.jpg', alt: '季彩庵 PC版デザイン' },
+          { src: 'image/kisaian_design_sp.jpg', alt: '季彩庵 SP版デザイン' }
         ]
       },
       {
         title: '02. Visual Story Lab（ポートフォリオサイト｜Design / PC・SP）',
         images: [
-          { src: 'image/12-s2521169_pc.jpg', alt: 'Visual Story Lab PC版デザイン' },
-          { src: 'image/12-s2521169_sp.jpg', alt: 'Visual Story Lab SP版デザイン' }
+          { src: 'image/visual-story-lab_pc.jpg', alt: 'Visual Story Lab PC版デザイン' },
+          { src: 'image/visual-story-lab_sp.jpg', alt: 'Visual Story Lab SP版デザイン' }
         ]
       },
       {
         title: '03. cafe DAIFUKU（カフェサイト｜Design / PC）',
         images: [
-          { src: 'image/06-s2521169.jpg', alt: 'cafe DAIFUKU PC版デザイン' }
+          { src: 'image/cafe-daifuku_pc.jpg', alt: 'cafe DAIFUKU PC版デザイン' }
         ]
       }
     ]
