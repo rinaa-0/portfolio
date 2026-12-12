@@ -151,7 +151,7 @@ const works = [
     category: 'Graphic',
     label: '令和９年度弘前さくらまつりポスターデザインコンテスト応募作品',
     title: '弘前さくらまつり2027 PRポスター',
-    tags: ['#コンテスト応募', '#ポスター'],
+    tags: ['#コンテスト', '#ポスター'],
     thumb: 'image/sakuramatsuri.jpg',
     thumbAlt: '弘前さくらまつり2027のポスター',
     image: 'image/sakuramatsuri.jpg',

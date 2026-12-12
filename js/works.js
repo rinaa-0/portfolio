@@ -41,8 +41,7 @@
       </div>
       <button type="button" class="zoom" data-src="${w.image}" data-alt="${w.imageAlt}"><img class="modal__image" decoding="async" src="${w.image}" alt="${w.imageAlt}"></button>
       ${w.summary ? `<p class="modal__summary">${w.summary}</p>` : ''}
-      ${w.link ? `<a class="modal__link" href="${w.link}" target="_blank" rel="noopener noreferrer" data-hover="View Site →"><span>作品はこちら →</span></a>` : ''}
-    </header>
+      ${w.link ? `<a class="modal__link" href="${w.link}" target="_blank" rel="noopener noreferrer"><span class="modal__link-text"><span>作品はこちら</span><span>View Site</span></span></a>` : ''}    </header>
 
 <div class="modal__info">
       <section class="info-card">

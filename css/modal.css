@@ -171,54 +171,71 @@ body:has(.modal[open]) {
 }
 
 .modal__link {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 2rem;
-  padding: 0.75rem 2.5rem;
-  border: 2px solid var(--navy);
+  padding: 0.6rem 2.5rem;
+  border: 2px solid var(--main);
   border-radius: 999px;
-  background: var(--navy);
-  color: #fff;
-  box-shadow: 4px 4px 0 var(--accent);
-  font-size: var(--fs-base);
-  font-weight: 700;
+  background: #fff;
+  color: var(--main);
+  font-size: var(--fs-small);
   text-decoration: none;
-  overflow: hidden;
-  /* はみ出た文字を隠す */
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* 通常時の文字 */
-.modal__link span {
+/* 文字1行分だけの「窓」を作る */
+.modal__link-text {
+  position: relative;
+  display: inline-block;
+  height: 1.4em;
+  line-height: 1.4em;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* 2つの文字に共通のアニメーション設定 */
+.modal__link-text span {
   display: block;
   transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* ホバー時に下から出てくる英語 */
-.modal__link::after {
-  content: attr(data-hover);
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform: translateY(100%);
-  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+/* 1つ目（作品はこちら）：通常は定位置 */
+.modal__link-text span:first-child {
+  color: var(--main);
 }
 
+/* 2つ目（View Site）：通常は窓の下に隠しておく */
+.modal__link-text span:last-child {
+  color: #fff;
+  font-family: "Jost", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* 右側の矢印（→） */
+.modal__link::after {
+  content: "→";
+  margin-left: 1rem;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* --- ホバー時 --- */
 @media (hover: hover) {
   .modal__link:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--accent);
+    background-color: var(--main);
+    color: #fff;
   }
 
-  /* 英語が下から中央へスライド */
-  .modal__link:hover span {
-    transform: translateY(-160%);
+  /* 2つの文字をまるごと1行分（-100%）上に押し上げる */
+  .modal__link:hover .modal__link-text span {
+    transform: translateY(-100%);
   }
 
+  /* 進むボタンなので、矢印は右方向（+8px）へスライド */
   .modal__link:hover::after {
-    transform: translateY(0);
+    transform: translateX(8px);
   }
 }
 
