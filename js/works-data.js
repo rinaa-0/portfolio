@@ -178,7 +178,16 @@ const works = [
         text: '左上の暗い夜空のスペースを余白として活かし、会期や会場名、英語表記を無理なくすっきりと配置しました。ポスター全体の美しさを損なわずに、必要な情報がスッと目に入るバランスを心がけています。'
       }
     ],
-    galleries: []
+    galleries: [
+      {
+        title: '制作プロセス（途中経過・作業画面）',
+        images: [
+          { src: 'image/sakuramatsuri_draft1.jpg', alt: '初期案・レイアウト検討' },
+          { src: 'image/sakuramatsuri_draft2.jpg', alt: 'ブラッシュアップ案' },
+          { src: 'image/sakuramatsuri_work.jpg', alt: '制作時の作業画面' }
+        ]
+      }
+    ]
   },
 
   // 色彩・デザイン演習課題
