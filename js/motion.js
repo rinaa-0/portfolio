@@ -25,3 +25,32 @@
         io.observe(el);
     });
 })();
+
+// サイト名を一文字ずつ表示
+document.querySelectorAll('.js-split-text').forEach((el) => {
+    let delayIndex = 0;
+
+    const wrapTextNodes = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const frag = document.createDocumentFragment();
+            const text = node.textContent.replace(/\s+/g, ' ');
+            for (const ch of text) {
+                if (ch === ' ') {
+                    frag.appendChild(document.createTextNode(' '));
+                } else {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = ch;
+                    span.style.animationDelay = `${0.2 + delayIndex * 0.05}s`;
+                    delayIndex++;
+                    frag.appendChild(span);
+                }
+            }
+            node.replaceWith(frag);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+            Array.from(node.childNodes).forEach(wrapTextNodes);
+        }
+    };
+
+    Array.from(el.childNodes).forEach(wrapTextNodes);
+});

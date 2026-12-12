@@ -9,6 +9,8 @@
 
   <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/work-card.css">
   <link rel="stylesheet" href="css/modal.css">
   <link rel="stylesheet" href="css/works-page.css">
@@ -21,6 +23,8 @@
 </head>
 
 <body>
+  <div id="header"></div>
+
   <main class="works-all">
     <div class="inner">
       <a class="back-button" href="index.html#works">
@@ -46,13 +50,18 @@
     </div>
   </main>
 
+  <div id="footer"></div>
+
   <dialog class="modal" id="work-modal" aria-labelledby="modal-title">
     <button class="modal__close" type="button" aria-label="閉じる">×</button>
     <div class="modal__scroll" id="modal-content"></div>
   </dialog>
 
+  <script src="js/include.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/works-data.js"></script>
   <script src="js/works.js"></script>
+  <script src="js/motion.js"></script>
   <script src="js/works-filter.js"></script>
 </body>
 

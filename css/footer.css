@@ -68,7 +68,7 @@
     z-index: 90;
     /* モーダルよりは下、通常コンテンツよりは上 */
     display: inline-block;
-    padding:1.25rem 1.25rem;
+    padding: 1.25rem 1.25rem;
     border: 2px solid var(--main);
     border-radius: 999px;
     background: var(--sub-purple);
@@ -90,7 +90,7 @@
     .page-top {
         right: 1rem;
         bottom: 1rem;
-        padding: 0.5rem 1rem;
+        padding: 1rem;
         font-size: 0.8rem;
     }
 }

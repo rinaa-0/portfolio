@@ -30,6 +30,7 @@
   function buildModal(w) {
     const features = w.features || [];
     const galleries = w.galleries || [];
+    const backgrounds = w.background || [];
     return `
     <header class="modal__header">
       <span class="modal__category">${w.category}</span>
@@ -39,6 +40,7 @@
         <ul class="modal__tags">${items('modal__tag', w.tags)}</ul>
       </div>
       <button type="button" class="zoom" data-src="${w.image}" data-alt="${w.imageAlt}"><img class="modal__image" decoding="async" src="${w.image}" alt="${w.imageAlt}"></button>
+      ${w.summary ? `<p class="modal__summary">${w.summary}</p>` : ''}
       ${w.link ? `<a class="modal__link" href="${w.link}" target="_blank" rel="noopener noreferrer" data-hover="View Site →"><span>作品はこちら →</span></a>` : ''}
     </header>
 
@@ -52,10 +54,11 @@
         <p class="info-card__text">${w.target}</p>
       </section>
 
+      ${backgrounds.length ? `
       <section class="info-card">
-        <h3 class="info-card__title">Concept</h3>
-        ${w.concept.map(p => `<p class="info-card__text">${p}</p>`).join('')}
-      </section>
+        <h3 class="info-card__title">Background</h3>
+        ${backgrounds.map(p => `<p class="info-card__text">${p}</p>`).join('')}
+      </section>` : ''}
 
       ${features.length ? `
       <section class="info-card info-card--features">
@@ -74,7 +77,6 @@
       </ul>
     </section>`).join('')}`;
   }
-
 
   /* ---------- 3. 開く・閉じる ---------- */
   list.addEventListener('click', (e) => {

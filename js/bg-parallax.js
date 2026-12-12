@@ -23,8 +23,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // 移動量（最大 80px ほどゆっくり動く。大きくしたい場合は 80 を 120 などに変更）
             const distance = 80;
 
-            // 左配置の Works は右へ、右配置の About/Skill/Contact は左へスライド
-            const isLeft = el.classList.contains('works__bg-text');
+            // 左配置の Works/Skill は右へ、右配置の About/Contact は左へスライド
+            const isLeft = el.classList.contains('works__bg-text') || el.classList.contains('skill__bg-text');
             const moveX = isLeft ? -progress * distance : progress * distance;
 
             el.style.transform = `translate3d(${moveX.toFixed(1)}px, 0, 0)`;

@@ -96,3 +96,9 @@
     font-size: 0.75rem;
     font-weight: 500;
 }
+
+.modal__summary {
+    margin-top: 2rem;
+    line-height: 1.8;
+    text-align: left;
+}
