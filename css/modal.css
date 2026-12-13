@@ -116,13 +116,15 @@ body:has(.modal[open]) {
   display: block;
   width: fit-content;
   margin-bottom: 1rem;
-  padding: 0.45rem 1.5rem;
-  border: 2px solid var(--navy);
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--navy);
+  padding: 0.7rem 1.8rem;
+  border-radius: 0 0 0.5rem 0;
+  background: var(--main);
+  color: #fff;
+  font-family: "Jost", sans-serif;
   font-size: var(--fs-small);
-  font-weight: 700;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
 }
 
 .modal__label {
