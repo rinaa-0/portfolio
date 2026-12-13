@@ -31,6 +31,8 @@ img {
     --sub-purple: #F3EFFA;
     --text: #383242;
     --gutter: 120px;
+    --fs-base: 1rem;
+    --fs-small: 0.875rem;
 }
 
 html {
