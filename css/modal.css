@@ -493,3 +493,11 @@ body:has(.modal[open]) {
   line-height: 1;
   cursor: pointer;
 }
+
+/* 解説文のスタイル */
+.modal__gallery-caption {
+  margin-top: 0.6rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--text);
+}

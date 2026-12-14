@@ -95,14 +95,20 @@
       </section>` : ''}
     </div>
 
-    <!-- galleries（ギャラリーのグループ配列）をループし、さらに中の images 配列を二重ループして画像を並べています -->
-    ${galleries.map(g => `
-    <section class="modal__gallery">
-      <h3 class="modal__gallery-title">${g.title}</h3>
-      <ul class="modal__gallery-list">
-        ${g.images.map(i => `<li><button type="button" class="zoom" data-src="${i.src}" data-alt="${i.alt}"><img loading="lazy" decoding="async" src="${i.src}" alt="${i.alt}"></button></li>`).join('')}
-      </ul>
-    </section>`).join('')}`;
+      <!-- galleries（ギャラリーのグループ配列）をループし、さらに中の images 配列を二重ループして画像を並べています -->
+        ${galleries.map(g => `
+        <section class="modal__gallery">
+          <h3 class="modal__gallery-title">${g.title}</h3>
+          <ul class="modal__gallery-list">
+            ${g.images.map(i => `
+            <li>
+              <button type="button" class="zoom" data-src="${i.src}" data-alt="${i.alt}">
+                <img loading="lazy" decoding="async" src="${i.src}" alt="${i.alt}">
+              </button>
+              ${i.caption ? `<p class="modal__gallery-caption">${i.caption}</p>` : ''}
+            </li>`).join('')}
+          </ul>
+        </section>`).join('')}`;
   }
 
   /* ---------- 3. 開く・閉じる ---------- */

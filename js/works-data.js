@@ -68,7 +68,7 @@ const works = [
     features: [
       {
         title: '3言語対応と写真・おすすめ順による直感的なメニュー把握',
-        text: 'メニューを撮影すると、英語・タイ語・日本語の3言語で料理写真とわかりやすい説明を表示。さらに個人の設定と照らし合わせて「Safe / Needs Check / Not Recommended」の順におすすめ度と理由を並べ替え、迷わず選べる設計にしました。'
+        text: 'メニューを撮影すると、英語・タイ語・日本語の3言語で料理写真とわかりやすい説明を表示。さらに個人の設定と照らし合わせて「Safe / Check / Avoid」の順におすすめ度と理由を並べ替え、迷わず選べる設計にする予定です。'
       },
       {
         title: '危険度を瞬時に伝える原材料・アレルゲン警告と「2色ルール」',
@@ -83,15 +83,31 @@ const works = [
       {
         title: 'Design Process（ペルソナ設計・課題定義）',
         images: [
-          { src: 'image/allerqual-persona.jpg', alt: 'タイ人家族旅行者を想定したペルソナ設計と共感マップ（Empathy Map）' },
-          { src: 'image/allerqual-ideate.jpg', alt: 'タイ人学生とのワークショップによる課題整理と機能の優先度マッピング' }
+          {
+            src: 'image/allerqual-persona.jpg',
+            alt: 'タイ人家族旅行者を想定したペルソナ設計と共感マップ（Empathy Map）',
+            caption: '海外旅行中の子ども連れ家族など具体的なペルソナと共感マップを作成し、外食時に「自分や子どもが食べて大丈夫か」を瞬時に判断できない心理的ハードルと利用シーンを可視化しました。'
+          },
+          {
+            src: 'image/allerqual-ideate.jpg',
+            alt: 'タイ人学生とのワークショップによる課題整理と機能の優先度マッピング',
+            caption: 'タイ人学生とのワークショップを通じて言語や食習慣の壁を洗い出し、必須機能（アレルゲン判定・多言語表示）と拡張機能（宗教上の禁忌・栄養目安）の優先度を整理しました。'
+          }
         ]
       },
       {
         title: 'UI Improvement & Screens（UI改善比較と主要画面）',
         images: [
-          { src: 'image/allerqual-compare.jpg', alt: '料理詳細画面のUI改善比較（左：初期実装版 / 右：視認性と警告階層を強化した改善版）' },
-          { src: 'image/allerqual-onboarding.jpg', alt: '宗教上の食事制限（五葷・ハラール等）および1食あたりの栄養上限設定画面' }
+          {
+            src: 'image/allerqual-compare.jpg',
+            alt: '料理詳細画面のUI改善比較（左：初期実装版 / 右：視認性と警告階層を強化した改善版）',
+            caption: '初期実装版（左）を踏まえ、改善版（右）では赤帯バナーによる緊急警告を導入。言語に頼らず危険度・辛さ・子ども向け可否が一瞬で伝わるよう再設計を行っています。'
+          },
+          {
+            src: 'image/allerqual-onboarding.jpg',
+            alt: '宗教上の食事制限（五葷・ハラール等）および1食あたりの栄養上限設定画面',
+            caption: '宗教上の禁忌（ハラール・五葷）や1食あたりの栄養上限などの個別設定画面。'
+          }
         ]
       }
     ]
@@ -182,9 +198,21 @@ const works = [
       {
         title: '制作プロセス（途中経過・作業画面）',
         images: [
-          { src: 'image/sakuramatsuri_draft1.jpg', alt: '初期案・レイアウト検討' },
-          { src: 'image/sakuramatsuri_draft2.jpg', alt: 'ブラッシュアップ案' },
-          { src: 'image/sakuramatsuri_work.jpg', alt: '制作時の作業画面' }
+          {
+            src: 'image/sakuramatsuri_draft1.jpg',
+            alt: '初期案・レイアウト検討',
+            caption: '初期案では左上に円形の日程バッジ、中央にタイトルを配置。下部の白余白が広く視線が分散していたため、情報の優先順位と画面全体の引き締め方を検討しました。'
+          },
+          {
+            src: 'image/sakuramatsuri_draft2.jpg',
+            alt: 'ブラッシュアップ案',
+            caption: 'タイトルを左上へ移動し、日程を白帯で強調して視線の流れを整理。下部余白をなくして夜桜の写真を画面端まで広げ、英文は華やかな筆記体へブラッシュアップしました。'
+          },
+          {
+            src: 'image/sakuramatsuri_work.jpg',
+            alt: '制作時の作業画面',
+            caption: 'Illustratorでの制作画面。右上の4枚の桜写真は、斜めに回転させた正方形のフレームとクリッピングマスクを組み合わせ、リズム感と奥行きが出るよう調整しています。'
+          }
         ]
       }
     ]
