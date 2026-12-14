@@ -356,8 +356,7 @@ body:has(.modal[open]) {
   color: var(--ink);
 }
 
-
-/* ---------- 下部: ワイヤーフレーム(横にスクロール) ---------- */
+/* ---------- 下部: 制作プロセス・ギャラリー ---------- */
 .modal__gallery {
   padding: 4rem clamp(1.25rem, 5vw, 3.5rem);
   background: var(--paper);
@@ -371,43 +370,63 @@ body:has(.modal[open]) {
   color: var(--navy);
 }
 
+/* 1枚ずつ縦に積む */
 .modal__gallery-list {
   display: flex;
-  flex-wrap: wrap;
-  /* 枚数が多いときは自然に次の行へ折り返す */
-  justify-content: center;
-  /* 1枚でも2枚でも中央に揃う */
-  align-items: flex-start;
-  /* 高さが違う画像が並んでも引き伸ばされない */
-  gap: 2rem;
-  margin: 0 auto;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* 左に画像・右に解説文の白カード（上の .info-card とデザインを統一） */
 .modal__gallery-list li {
-  flex: 1 1 280px;
-  /* 1枚あたり最低280pxの幅を確保 */
-  max-width: 380px;
-  /* 1〜2枚のときに広がりすぎない上限（お好みで420px等に変更可） */
+  display: grid;
+  grid-template-columns: minmax(220px, 44%) 1fr;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  border: 2px solid var(--navy);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+/* 解説文（caption）がない画像だけのアイテムは1列中央揃えにする */
+.modal__gallery-list li:not(:has(.modal__gallery-caption)) {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.modal__gallery-list .zoom {
+  width: 100%;
 }
 
 .modal__gallery-list img {
   display: block;
   width: 100%;
-  /* li の横幅いっぱいに大きく表示 */
   height: auto;
-  /* 縦横比を保ったまま自然な高さにする */
+  max-height: 300px;
+  /* 縦長ポスターでも縦に長くなりすぎない上限 */
+  object-fit: contain;
+  /* 縦長でも横長でも見切れず全体を表示 */
   border: 2px solid var(--navy);
   border-radius: 0.5rem;
-  background: #fff;
+  background: var(--slate);
+  transition: transform 0.25s ease;
 }
 
-/* スマホ表示時は1列で横幅いっぱいに見やすく */
+.modal__gallery-list .zoom:hover img {
+  transform: scale(1.02);
+}
+
+/* スマホ表示時は上下に積む */
 @media (max-width: 640px) {
   .modal__gallery-list li {
-    flex: 1 1 100%;
-    max-width: 100%;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
   }
 }
 
@@ -496,8 +515,8 @@ body:has(.modal[open]) {
 
 /* 解説文のスタイル */
 .modal__gallery-caption {
-  margin-top: 0.6rem;
-  font-size: var(--fs-small);
-  line-height: 1.6;
-  color: var(--text);
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.9;
+  color: var(--ink);
 }
