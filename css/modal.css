@@ -60,8 +60,11 @@
   /* 紫ベースの半透明背景 */
 }
 
+/* html と body の両方を止め、背景へのスクロール貫通を防ぐ */
+html:has(.modal[open]),
 body:has(.modal[open]) {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
