@@ -171,10 +171,17 @@ main {
     position: absolute;
     top: 28%;
     left: var(--gutter);
+    right: var(--gutter);
     z-index: 1;
-    font-size: 5rem;
+    font-size: clamp(2.8rem, 8vw, 5rem);
     font-weight: 700;
     color: var(--main);
+}
+
+.site_name .word {
+    display: inline-block;
+    /* 単語の途中で折り返さない */
+    white-space: nowrap;
 }
 
 /* 1文字ずつ浮かび上がるアニメーション */
@@ -771,9 +778,9 @@ main {
         /* 列の幅 + 右へはみ出す分 */
         margin-right: calc(var(--bleed) * -1);
         /* はみ出した分、レイアウト上は戻す */
-        aspect-ratio: 6 / 5;
+        aspect-ratio: 1 / 1;
         padding: 2rem;
-        border-radius: 1.5rem 0 0 1.5rem;
+        border-radius: 50%;
         background: #fff;
         object-fit: contain;
     }
