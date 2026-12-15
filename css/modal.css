@@ -69,13 +69,58 @@ body:has(.modal[open]) {
 
 @media (prefers-reduced-motion: no-preference) {
   .modal[open] {
-    animation: modal-in 0.25s ease;
+    animation: modal-in 0.3s ease;
+  }
+
+  .modal[open]::backdrop {
+    animation: backdrop-in 0.3s ease;
+  }
+
+  /* モーダルを開いた瞬間の「最初（ヘッダー）」だけはすぐふわっと出す */
+  .modal[open] .modal__header {
+    animation: modalContentFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* スクロールして画面に入ったらふわっと出す対象（詳細カード・ギャラリー） */
+  .modal .info-card,
+  .modal .modal__gallery-title,
+  .modal .modal__gallery-list li {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* JSで .is-visible がついた瞬間に表示 */
+  .modal .info-card.is-visible,
+  .modal .modal__gallery-title.is-visible,
+  .modal .modal__gallery-list li.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   @keyframes modal-in {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes backdrop-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes modalContentFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }
@@ -83,6 +128,7 @@ body:has(.modal[open]) {
 .modal__scroll {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .modal__close {

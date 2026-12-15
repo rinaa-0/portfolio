@@ -54,3 +54,35 @@ document.querySelectorAll('.js-split-text').forEach((el) => {
 
     Array.from(el.childNodes).forEach(wrapTextNodes);
 });
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.querySelector('.modal');
+    const scrollContainer = document.querySelector('.modal__scroll');
+    if (!modal || !scrollContainer) return;
+
+    const modalObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                modalObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        root: scrollContainer,
+        threshold: 0.12
+    });
+
+    const attrObserver = new MutationObserver(() => {
+        if (modal.hasAttribute('open')) {
+            scrollContainer.scrollTop = 0;
+            const targets = modal.querySelectorAll('.info-card, .modal__gallery-title, .modal__gallery-list li');
+            targets.forEach((el) => {
+                el.classList.remove('is-visible');
+                modalObserver.observe(el);
+            });
+        }
+    });
+
+    attrObserver.observe(modal, { attributes: true, attributeFilter: ['open'] });
+});
